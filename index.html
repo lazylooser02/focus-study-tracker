@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f5ff">
+  <meta name="description" content="A personal focus timer and study session tracker.">
+  <title>Focus &amp; Study Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Focus and Study Tracker home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span><strong>Focus</strong><small>and study tracker</small></span>
+      </a>
+      <button class="icon-button" id="openSettings" type="button" aria-label="Open settings" title="Settings">⚙</button>
+    </header>
+
+    <section class="welcome card" aria-labelledby="welcomeTitle">
+      <div>
+        <p class="eyebrow">Make time for what matters</p>
+        <h1 id="welcomeTitle">One session at a time.</h1>
+        <p>Set up your own focus routine, add subjects, and track the work you do.</p>
+      </div>
+      <div class="today-stats" id="todayStats" aria-live="polite"></div>
+    </section>
+
+    <nav class="tabs" aria-label="Tracker sections">
+      <button type="button" class="tab active" data-tab="focus" aria-current="page">Focus</button>
+      <button type="button" class="tab" data-tab="study" aria-current="false">Study log</button>
+      <button type="button" class="tab" data-tab="progress" aria-current="false">Progress</button>
+    </nav>
+
+    <main>
+      <section id="focusView" class="view active" aria-label="Focus timer"></section>
+      <section id="studyView" class="view" aria-label="Study sessions"></section>
+      <section id="progressView" class="view" aria-label="Study progress"></section>
+    </main>
+
+    <footer>
+      <span>Your sessions are saved on this device.</span>
+      <button type="button" class="text-button" id="footerSettings">Settings</button>
+    </footer>
+  </div>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="dialog-head">
+      <div><p class="eyebrow">Personalize your tracker</p><h2 id="settingsTitle">Settings</h2></div>
+      <button class="icon-button" aria-label="Close settings">×</button>
+    </form>
+    <div class="dialog-body">
+      <form id="settingsForm" class="card inset-card">
+        <h3>Focus and study goals</h3>
+        <p class="muted">Enter the durations and daily goal you want to use.</p>
+        <div class="form-grid">
+          <label>Focus session (minutes)<input name="focusMinutes" type="number" min="1" step="1" value="0" required></label>
+          <label>Short break (minutes)<input name="shortBreakMinutes" type="number" min="0" step="1" value="0" required></label>
+          <label>Long break (minutes)<input name="longBreakMinutes" type="number" min="0" step="1" value="0" required></label>
+          <label>Daily study goal (minutes)<input name="dailyGoalMinutes" type="number" min="0" step="1" value="0" required></label>
+        </div>
+        <button class="button primary full" type="submit">Save settings</button>
+      </form>
+
+      <section class="card inset-card" aria-labelledby="subjectsTitle">
+        <h3 id="subjectsTitle">Subjects</h3>
+        <p class="muted">Add only the subjects you want to track.</p>
+        <form id="subjectForm" class="inline-form">
+          <label class="sr-only" for="subjectName">Subject name</label>
+          <input id="subjectName" name="name" type="text" maxlength="60" placeholder="Add a subject" required>
+          <button class="button secondary" type="submit">Add</button>
+        </form>
+        <ul id="subjectList" class="subject-list"></ul>
+      </section>
+    </div>
+    <div class="dialog-actions">
+      <button class="button primary" type="button" id="closeSettings">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="studyDialog" aria-labelledby="studyDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <div><p class="eyebrow">Record a session</p><h2 id="studyDialogTitle">Log study time</h2></div>
+      <button class="icon-button" aria-label="Close study log">×</button>
+    </form>
+    <form id="studyForm" class="dialog-body">
+      <label>Subject
+        <select name="subjectId" id="studySubject"></select>
+      </label>
+      <div class="form-grid">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Duration (minutes)<input name="minutes" type="number" min="1" step="1" required></label>
+      </div>
+      <label>Notes (optional)<textarea name="notes" rows="3" maxlength="300" placeholder="What did you work on?"></textarea></label>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close-dialog="studyDialog">Cancel</button>
+        <button class="button primary" type="submit">Save session</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to use the tracker.</p></noscript>
+</body>
+</html>

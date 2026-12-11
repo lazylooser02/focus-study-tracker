@@ -1,0 +1,19 @@
+{
+  "name": "Focus & Study Tracker",
+  "short_name": "Focus Study",
+  "description": "A personal focus timer and study session tracker.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5ff",
+  "theme_color": "#f3f5ff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
