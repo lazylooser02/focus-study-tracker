@@ -11,7 +11,7 @@ The app starts with no subjects, no study sessions, and zero-minute goals and ti
 - Add focus sessions with the timer or log study time manually.
 - Review recent sessions and the last seven days of study time.
 
-Tracker data is stored in this browser on this device. It is not uploaded to a server. Use the browser's data export or backup features before clearing site data or changing devices.
+Tracker data is stored in this browser on this device. It is not uploaded to a server; clearing this site's browser data or switching devices will not transfer your sessions.
 
 ## Run locally
 
